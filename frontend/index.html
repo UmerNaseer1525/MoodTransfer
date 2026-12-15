@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191919">
+  <title>Mood Transfer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </div>
+        <div>
+          <p class="eyebrow">Creative studio</p>
+          <h1>Mood Transfer</h1>
+          <p class="subtitle">Preserve the scene. Borrow the mood.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="button button-secondary" id="close-button" type="button">Close</button>
+        <button class="button button-primary" id="save-button" type="button" disabled>
+          <span aria-hidden="true">↓</span>
+          Save image
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace" id="workspace">
+      <aside class="source-column" aria-label="Image sources">
+        <section class="source-card" id="content-card">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">Input 01</p>
+              <h2>Content</h2>
+            </div>
+            <button class="button button-quiet browse-button" type="button" data-picker="content">
+              Choose
+            </button>
+          </div>
+          <label class="image-dropzone" for="content-input" data-dropzone="content">
+            <img alt="Selected content image" data-preview="content" hidden>
+            <span class="dropzone-placeholder" data-placeholder="content">
+              <span class="placeholder-icon" aria-hidden="true">＋</span>
+              <strong>Choose a content photo</strong>
+              <small>PNG or JPG, up to 20 MB</small>
+            </span>
+          </label>
+          <input class="visually-hidden" id="content-input" type="file" accept="image/png,image/jpeg,image/bmp">
+          <p class="file-name" data-name="content">No image selected</p>
+        </section>
+
+        <section class="source-card" id="reference-card">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">Input 02</p>
+              <h2>Reference</h2>
+            </div>
+            <button class="button button-quiet browse-button" type="button" data-picker="reference">
+              Choose
+            </button>
+          </div>
+          <label class="image-dropzone" for="reference-input" data-dropzone="reference">
+            <img alt="Selected reference image" data-preview="reference" hidden>
+            <span class="dropzone-placeholder" data-placeholder="reference">
+              <span class="placeholder-icon" aria-hidden="true">＋</span>
+              <strong>Choose a reference photo</strong>
+              <small>PNG or JPG, up to 20 MB</small>
+            </span>
+          </label>
+          <input class="visually-hidden" id="reference-input" type="file" accept="image/png,image/jpeg,image/bmp">
+          <p class="file-name" data-name="reference">No image selected</p>
+        </section>
+      </aside>
+
+      <section class="output-card" aria-labelledby="output-heading">
+        <div class="output-heading">
+          <div>
+            <p class="card-kicker">Processed result</p>
+            <h2 id="output-heading">Output</h2>
+          </div>
+          <div class="output-meta">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="strength-label">100%</span>
+          </div>
+        </div>
+        <div class="output-stage" id="output-stage">
+          <div class="output-placeholder" id="output-placeholder">
+            <div class="placeholder-orbit" aria-hidden="true">
+              <span></span>
+            </div>
+            <strong>Your transfer will appear here</strong>
+            <p>Select a preset or add two images to begin.</p>
+          </div>
+          <img id="output-image" alt="Mood transfer result" hidden>
+          <div class="processing-overlay" id="processing-overlay" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Processing</span>
+          </div>
+        </div>
+        <p class="output-caption" id="output-caption">Ready for your first transfer.</p>
+      </section>
+
+      <section class="comparison-card" id="comparison-card" aria-labelledby="comparison-heading" hidden>
+        <div class="comparison-heading">
+          <div>
+            <p class="card-kicker">Side-by-side</p>
+            <h2 id="comparison-heading">Comparison</h2>
+          </div>
+          <p>Global Reinhard baseline and spatial Mood Transfer.</p>
+        </div>
+        <div class="comparison-grid">
+          <figure>
+            <figcaption>Content</figcaption>
+            <img id="compare-content" alt="Content image">
+          </figure>
+          <figure>
+            <figcaption>Reference</figcaption>
+            <img id="compare-reference" alt="Reference image">
+          </figure>
+          <figure>
+            <figcaption>Reinhard</figcaption>
+            <img id="compare-baseline" alt="Reinhard comparison">
+          </figure>
+          <figure>
+            <figcaption>Mood Transfer</figcaption>
+            <img id="compare-result" alt="Mood Transfer result">
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="control-bar">
+      <section class="strength-control" aria-labelledby="strength-heading">
+        <div class="control-label">
+          <div>
+            <p class="card-kicker">Intensity</p>
+            <h2 id="strength-heading">Mood strength</h2>
+          </div>
+          <output id="strength-output" for="strength-slider">100%</output>
+        </div>
+        <input id="strength-slider" type="range" min="0" max="100" value="100" step="1">
+      </section>
+
+      <section class="preset-control" aria-labelledby="preset-heading">
+        <div class="preset-heading">
+          <p class="card-kicker">Quick start</p>
+          <h2 id="preset-heading">Presets</h2>
+        </div>
+        <div class="preset-list" id="preset-list"></div>
+      </section>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

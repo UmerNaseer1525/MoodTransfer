@@ -45,6 +45,10 @@ The first launch reads VGG-19 from `.torch`. If that folder is empty, the weight
 
 | File | Role |
 |---|---|
+| `frontend/index.html` | Semantic application layout |
+| `frontend/styles.css` | Shared responsive visual design system |
+| `frontend/app.js` | Browser interactions and backend communication |
+| `web_app.py` | Dependency-free local HTTP bridge to the Python model |
 | `moodtransfer/model.py` | Mood head, strength, detail lock |
 | `moodtransfer/encoder.py` | Frozen VGG-19, stopped at relu4_1 |
 | `moodtransfer/lab.py` | sRGB to CIE Lab |
@@ -56,6 +60,16 @@ The first launch reads VGG-19 from `.torch`. If that folder is empty, the weight
 | `train.py` | Trains only the mood head |
 | `evaluate.py` | Held-out scores and contact sheets |
 | `make_report.py` | PDF report from those scores |
+
+## Interface
+
+The application uses an HTML/CSS/JavaScript frontend served locally by Python. Python
+owns model loading and image processing; the frontend owns all presentation and
+interaction. The existing `run_demo.bat` and `run_compare.bat` launch workflows are
+unchanged and open the appropriate browser view.
+
+The interface uses a warm Claude-inspired palette and a JetBrains UI text stack
+(`JetBrains Sans`, `JetBrains Mono`, then system fallbacks).
 
 ## What the training uses
 

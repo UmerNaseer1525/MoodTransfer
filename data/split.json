@@ -1,0 +1,34 @@
+{
+  "train": [
+    "HappyFish.jpg",
+    "aero1.jpg",
+    "aero3.jpg",
+    "aloeL.jpg",
+    "aloeR.jpg",
+    "apple.jpg",
+    "baboon.jpg",
+    "board.jpg",
+    "building.jpg",
+    "butterfly.jpg",
+    "fruits.jpg",
+    "home.jpg",
+    "lena.jpg",
+    "messi5.jpg",
+    "ml.png",
+    "notes.png",
+    "orange.jpg",
+    "pic1.png",
+    "pic2.png",
+    "pic3.png",
+    "pic4.png",
+    "pic5.png",
+    "pic6.png",
+    "rubberwhale1.png"
+  ],
+  "test": [
+    "rubberwhale2.png",
+    "smarties.png",
+    "starry_night.jpg",
+    "stuff.jpg"
+  ]
+}

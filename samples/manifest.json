@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Cross-image warm sunset",
+    "content": "content/01.png",
+    "reference": "reference/01.png"
+  },
+  {
+    "name": "Cross-image cool shade",
+    "content": "content/02.png",
+    "reference": "reference/02.png"
+  },
+  {
+    "name": "Cross-image vivid color",
+    "content": "content/03.png",
+    "reference": "reference/03.png"
+  },
+  {
+    "name": "Cross-image foggy light",
+    "content": "content/04.png",
+    "reference": "reference/04.png"
+  },
+  {
+    "name": "Same photo, warm sunset grade",
+    "content": "content/05.png",
+    "reference": "reference/05.png"
+  }
+]

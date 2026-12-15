@@ -1,6 +1,6 @@
 # Spatially Varying Mood Transfer
 
-Course project for Digital Image Processing. A content photograph keeps its edges and objects, and takes on the color and lighting of a reference photograph. A strength slider controls how far the mood is applied.
+Course project for *Digital Image Processing*. A content photograph keeps its edges and objects, and takes on the color and lighting of a reference photograph. A strength slider controls how far the mood is applied.
 
 The transfer matches shadow colors and highlight colors separately in CIE Lab, using the content photo's own lightness to blend them. That is the spatial version of a single global Reinhard match. A small residual network can sit on top of that match. It starts at zero. On the 28 training photos it did not learn a correction that beat the match, so the submitted weights leave it at zero and the match does the transfer. A two-band split copies the content photo's fine lightness back onto the result, so the output stays a photograph. Reinhard color transfer and a short Gatys style optimization are the baselines.
 
